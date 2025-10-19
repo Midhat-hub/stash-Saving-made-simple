@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Stash — Your AI Savings Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#00BFA6; --accent:#FFC107; --muted:#6b6b6b; --bg:#FBFCFD; --card:#ffffff;
+    --radius:12px; --shadow:0 12px 30px rgba(3,10,8,0.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:#111;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:26px auto;padding:20px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#009f88);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+  .title{font-weight:700}
+  .sub{color:var(--muted);font-size:.92rem}
+
+  /* nav */
+  nav.top{display:flex;gap:8px}
+  .nav-btn{background:transparent;border:1px solid transparent;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--muted)}
+  .nav-btn.active{border-color:rgba(0,0,0,0.06);color:var(--primary);background:rgba(0,191,166,0.04)}
+
+  /* hero */
+  .hero{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .hero-left{max-width:100%}
+  h1{font-size:1.6rem;margin-bottom:8px}
+  p.lead{color:var(--muted);margin-bottom:12px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;transition: background .2s}
+  .btn:hover{background:#00a690}
+  .btn:disabled{background:var(--muted);cursor:not-allowed}
+  .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:9px 12px;border-radius:10px;cursor:pointer}
+
+  /* section cards */
+  .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px}
+  .muted{color:var(--muted);font-size:.92rem}
+  .flex{display:flex;gap:12px;align-items:center}
+  .stack{display:flex;flex-direction:column;gap:12px}
+
+  /* profile specifics */
+  .goal-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .goal-card{flex:1;min-width:220px;background:#fff;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.03);cursor:pointer;transition:box-shadow .2s}
+  .goal-card.active{border-color:var(--primary);box-shadow: 0 8px 24px rgba(0,191,166,0.12);}
+  .goal-title{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .progress-track{height:10px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#2bd8b2);width:0%}
+
+  ul.activity{list-style:none;padding:0;margin:0;max-height:160px;overflow:auto;border-radius:8px}
+  ul.activity li{display:flex;justify-content:space-between;padding:8px 10px;border-bottom:1px dashed rgba(0,0,0,0.04);color:var(--muted);font-size:.9rem}
+
+  .setting{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.03);background:#fff}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:200}
+  .modal{background:white;padding:18px;border-radius:12px;max-width:420px;width:90%;box-shadow:0 18px 60px rgba(0,0,0,0.12);text-align:center}
+  .modal h3{margin-bottom:6px}
+  .modal p{color:var(--muted);margin-bottom:12px}
+
+  /* responsive */
+  @media(max-width:720px){
+    .hero{flex-direction:column;align-items:flex-start}
+    .goal-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-hidden="true">
+        <div class="logo">S</div>
+        <div>
+          <div class="title">Stash</div>
+          <div class="sub">Your AI Savings Coach</div>
+        </div>
+      </div>
+
+      <nav class="top" role="navigation" aria-label="Main">
+        <button class="nav-btn active" data-view="landing" id="nav-landing">Home</button>
+        <button class="nav-btn" data-view="profile" id="nav-profile">Profile</button>
+        <button class="nav-btn" data-view="settings" id="nav-settings">Settings</button>
+      </nav>
+    </header>
+
+    <section id="landing" class="hero" aria-label="Landing">
+      <div class="hero-left card">
+        <h1>Save smarter, not harder.</h1>
+        <p class="lead">Stash is your intelligent savings partner. We help you set goals, track your progress, and find clever ways to save more with personalized AI insights.</p>
+        <div class="cta">
+          <button id="goProfile" class="btn">View My Profile</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">Priya's Profile</div>
+            <div class="muted">Welcome back!</div>
+          </div>
+          <div>
+            <button id="backToHome" class="btn-ghost">Back to Home</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700">Savings Goals</div>
+          <div class="muted">Click a card to set your active goal</div>
+        </div>
+
+        <div class="goal-row" id="goalsList"></div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button id="smartStash" class="btn">Smart Stash</button>
+          <button id="autoStash" class="btn-ghost">Auto-stash</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">AI Insights</div>
+        <ul id="insightsList" style="list-style:none;padding-left:0;margin:0"></ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700">Recent Activity</div>
+          <div class="muted">Most recent first</div>
+        </div>
+        <ul id="activityList" class="activity"></ul>
+      </div>
+    </section>
+
+    <section id="settings" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">Settings</div>
+            <div class="muted">Your preferences are saved automatically</div>
+          </div>
+          <div>
+            <button id="saveSettings" class="btn">Save Changes</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="stack">
+          <label class="setting">
+            <div>
+              <div style="font-weight:700">Round-ups</div>
+              <div class="muted">Round small purchases up and save the change</div>
+            </div>
+            <input id="sRoundups" type="checkbox">
+          </label>
+
+          <label class="setting">
+            <div>
+              <div style="font-weight:700">Notifications</div>
+              <div class="muted">Show milestone alerts</div>
+            </div>
+            <input id="sNotifs" type="checkbox">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:12px;color:var(--muted);font-size:.9rem">&copy; 2025 Stash. All rights reserved.</footer>
+  </div>
+
+  <div id="modalOverlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div id="modalIcon" style="font-size:28px">🏆</div>
+      <h3 id="modalTitle">Milestone Unlocked!</h3>
+      <p id="modalText" class="muted">Nice progress.</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+        <button id="modalKeep" class="btn" type="button">Keep Going!</button>
+        <button id="modalClose" class="btn-ghost" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(()=>{
+  // ---- Storage & seed ----
+  const KEY = 'stash_app_v1';
+  const SEED = {
+    settings: { roundUps: true, notifications: true },
+    goals: [
+      { id:1, name:'New Laptop', icon:'💻', current:12500, target:80000, milestones:{25:false,50:false} },
+      { id:2, name:'Goa Trip', icon:'✈️', current:7000, target:20000, milestones:{25:false,50:false} },
+      { id:3, name:'Concert Tickets', icon:'🎟️', current:1500, target:5000, milestones:{25:false,50:false} }
+    ],
+    activities: [
+      { id:Date.now()-300000, text:'🏦 Monthly auto-stash', amount:1500, ts:Date.now()-300000 },
+      { id:Date.now()-200000, text:'🍽️ Food delivery discount saved', amount:120, ts:Date.now()-200000 },
+      { id:Date.now()-100000, text:'🛒 Round-up from Groceries', amount:12.5, ts:Date.now()-100000 }
+    ],
+    activeGoalId: 1
+  };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw){ localStorage.setItem(KEY, JSON.stringify(SEED)); return JSON.parse(JSON.stringify(SEED)); }
+      return Object.assign(JSON.parse(JSON.stringify(SEED)), JSON.parse(raw));
+    }catch(e){
+      console.warn('Error loading data from localStorage:', e); localStorage.removeItem(KEY); return JSON.parse(JSON.stringify(SEED));
+    }
+  }
+  function save(state){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  let state = load();
+  save(state);
+
+  // ---- helpers ----
+  const qs = s => document.querySelector(s);
+  const qsa = s => Array.from(document.querySelectorAll(s));
+  const fmt = v => (v % 1 === 0) ? '₹' + v.toLocaleString('en-IN') : '₹' + v.toFixed(2);
+  const pct = g => Math.round(Math.max(0, Math.min(100, (g.current / g.target) * 100)));
+
+  // ---- views ----
+  const views = { landing: qs('#landing'), profile: qs('#profile'), settings: qs('#settings') };
+  const navButtons = qsa('.nav-btn');
+
+  function showView(name){
+    Object.keys(views).forEach(k => views[k].style.display = (k === name) ? (name === 'landing' ? 'flex' : 'block') : 'none');
+    navButtons.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    if(name === 'profile'){ renderProfile(); window.scrollTo({top:0, behavior:'smooth'}); }
+    if(name === 'settings'){ renderSettings(); window.scrollTo({top:0, behavior:'smooth'}); }
+  }
+
+  qsa('.nav-btn').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
+  qs('#goProfile').addEventListener('click', () => showView('profile'));
+  qs('#backToHome').addEventListener('click', () => showView('landing'));
+
+  // ---- profile rendering & interactions ----
+  const goalsListEl = qs('#goalsList');
+  const activityListEl = qs('#activityList');
+  const insightsListEl = qs('#insightsList');
+  const smartStashBtn = qs('#smartStash');
+  const autoStashBtn = qs('#autoStash');
+
+  function renderGoals(){
+    goalsListEl.innerHTML = '';
+    state.goals.forEach(g => {
+      const el = document.createElement('div');
+      el.className = 'goal-card';
+      if(g.id === state.activeGoalId) el.classList.add('active');
+      el.innerHTML = `
+        <div class="goal-title">
+          <div style="font-size:1.1rem">${g.icon}</div>
+          <div>
+            <div style="font-weight:700">${g.name}</div>
+            <div class="muted">${fmt(g.current)} of ${fmt(g.target)}</div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct(g)}%"></div></div>
+      `;
+      el.addEventListener('click', () => {
+        state.activeGoalId = g.id;
+        save(state);
+        renderGoals(); // re-render to update active class
+      });
+      goalsListEl.appendChild(el);
+    });
+  }
+
+  function renderActivities(){
+    activityListEl.innerHTML = '';
+    const items = state.activities.slice().sort((a,b) => b.ts - a.ts);
+    items.forEach(a => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${a.text}</span><span style="font-weight:700">${fmt(a.amount)}</span>`;
+      activityListEl.appendChild(li);
+    });
+  }
+
+  function generateInsights(){
+    const arr = [];
+    const delivery = state.activities.filter(x => x.text.toLowerCase().includes('food') || x.text.toLowerCase().includes('delivery')).reduce((s,x)=>s+x.amount,0);
+    if(delivery > 200){
+      const save = Math.round(Math.min(1500, delivery * 0.35));
+      arr.push(`Cutting a couple of food deliveries could save ~${fmt(save)}/month.`);
+    }
+    if(state.settings.roundUps){
+      const rnd = 30 + Math.round(Math.random()*60);
+      arr.push(`Round-ups added about ${fmt(rnd)} last month. Keep them on for passive growth.`);
+    } else {
+      arr.push('Round-ups are off. Turning them on slowly grows your savings.');
+    }
+    const top = state.goals.reduce((a,b) => (a.current/a.target) > (b.current/b.target) ? a : b);
+    arr.push(`You're ${pct(top)}% toward ${top.name}. Small weekly stashes make a big difference!`);
+    return arr;
+  }
+
+  function renderInsights(){
+    insightsListEl.innerHTML = '';
+    generateInsights().forEach(txt => {
+      const li = document.createElement('li');
+      li.style.padding = '8px 0';
+      li.style.borderBottom = '1px dashed rgba(0,0,0,0.04)';
+      li.style.color = 'var(--muted)';
+      li.textContent = txt;
+      insightsListEl.appendChild(li);
+    });
+  }
+
+  function renderProfile(){
+    renderGoals();
+    renderActivities();
+    renderInsights();
+  }
+
+  smartStashBtn.addEventListener('click', () => {
+    const active = state.goals.find(g => g.id === state.activeGoalId) || state.goals[0];
+    const remaining = Math.max(0, active.target - active.current);
+    const nudge = Math.max(50, Math.round(Math.min(1500, remaining * 0.03)));
+    active.current = +(active.current + nudge);
+    state.activities.push({ id: Date.now(), text: `💡 AI Nudge for ${active.name}`, amount: nudge, ts: Date.now() });
+    save(state); renderProfile(); checkMilestones(active);
+  });
+
+  autoStashBtn.addEventListener('click', () => {
+    const stash = 1500;
+    const per = +(stash / state.goals.length).toFixed(2);
+    state.goals.forEach(g => g.current = +(g.current + per));
+    state.activities.push({ id: Date.now(), text: '🏦 Monthly auto-stash', amount: stash, ts: Date.now() });
+    save(state); renderProfile();
+    state.goals.forEach(g => checkMilestones(g));
+  });
+
+  // ---- settings rendering & interactions ----
+  const sRoundups = qs('#sRoundups');
+  const sNotifs = qs('#sNotifs');
+  const saveSettingsBtn = qs('#saveSettings');
+
+  function renderSettings(){
+    sRoundups.checked = !!state.settings.roundUps;
+    sNotifs.checked = !!state.settings.notifications;
+  }
+
+  saveSettingsBtn.addEventListener('click', () => {
+    state.settings.roundUps = !!sRoundups.checked;
+    state.settings.notifications = !!sNotifs.checked;
+    save(state);
+
+    const originalText = saveSettingsBtn.textContent;
+    saveSettingsBtn.textContent = 'Saved!';
+    saveSettingsBtn.disabled = true;
+    setTimeout(() => {
+        saveSettingsBtn.textContent = originalText;
+        saveSettingsBtn.disabled = false;
+    }, 1500);
+  });
+
+  // ---- milestones & modal ----
+  const modalOverlay = qs('#modalOverlay');
+  const modalKeep = qs('#modalKeep');
+  const modalClose = qs('#modalClose');
+  const modalTitle = qs('#modalTitle');
+  const modalText = qs('#modalText');
+  const modalIcon = qs('#modalIcon');
+
+  function checkMilestones(goal){
+    if(!state.settings.notifications) return; // check if notifications are enabled
+    const percent = pct(goal);
+    if(percent >= 25 && !goal.milestones[25]){
+      goal.milestones[25] = true; save(state); showModal('🏆', '25% Complete!', `You've saved ${percent}% toward ${goal.name}.`);
+    }
+    if(percent >= 50 && !goal.milestones[50]){
+      goal.milestones[50] = true; save(state); showModal('🚀', 'Halfway There!', `You're ${percent}% of the way to ${goal.name}.`);
+    }
+  }
+
+  function showModal(icon, title, text){
+    modalIcon.textContent = icon; modalTitle.textContent = title; modalText.textContent = text;
+    modalOverlay.style.display = 'flex'; modalOverlay.setAttribute('aria-hidden','false');
+    modalKeep.focus();
+  }
+  function hideModal(){ modalOverlay.style.display = 'none'; modalOverlay.setAttribute('aria-hidden','true'); }
+
+  modalKeep.addEventListener('click', hideModal);
+  modalClose.addEventListener('click', hideModal);
+  modalOverlay.addEventListener('click', (e) => { if(!e.target.closest('.modal')) hideModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') hideModal(); });
+
+  // ---- initial render ----
+  showView('landing');
+
+})();
+</script>
+</body>
+</html>

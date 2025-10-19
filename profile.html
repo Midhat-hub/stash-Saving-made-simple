@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stash — Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">S Tash</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="profile.html" class="active">Profile</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="profile-header">
+        <div>
+          <h2 id="profileName">Priya's Profile</h2>
+          <div class="muted">Demo account — local prototype</div>
+        </div>
+        <div class="actions">
+          <button id="downloadAll" class="btn">Download HTML</button>
+          <a class="btn ghost" href="index.html">Back</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Savings Goals</h3>
+      <div id="goalsContainer" class="goal-row"></div>
+      <div style="margin-top:10px">
+        <button id="nudgeBtn" class="btn">Simulate AI Nudge</button>
+        <button id="stashBtn" class="btn ghost">Auto-stash</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>AI Insights</h3>
+      <ul id="insights" class="insights"></ul>
+    </section>
+
+    <section class="card">
+      <h3>Recent Activity</h3>
+      <ul id="activity" class="activity"></ul>
+    </section>
+
+    <footer class="site-footer">
+      <small>Prototype for hackathon</small>
+    </footer>
+  </main>
+
+  <!-- modal -->
+  <div id="modal" class="overlay" aria-hidden="true">
+    <div class="modal card" role="dialog" aria-modal="true">
+      <div id="modalIcon" style="font-size:28px">🏆</div>
+      <h3 id="modalTitle">Milestone!</h3>
+      <p id="modalText" class="muted"></p>
+      <div style="text-align:center;margin-top:12px"><button id="modalClose" class="btn">Keep Going!</button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

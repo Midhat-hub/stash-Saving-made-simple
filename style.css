@@ -1,0 +1,27 @@
+:root{--primary:#00BFA6;--muted:#6b6b6b;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter, Poppins, system-ui, sans-serif;background:#fbfcfd;color:#111}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgba(0,0,0,0.04);background:linear-gradient(180deg,#fff, #fbfffd)}
+.brand{font-weight:800}
+nav a{margin-left:12px;color:var(--muted);text-decoration:none}
+nav a.active{color:var(--primary)}
+.container{max-width:980px;margin:24px auto;padding:0 18px}
+.hero{padding:18px;background:linear-gradient(180deg,#fff,#f7fffb);border-radius:12px;box-shadow:0 10px 30px rgba(3,10,8,0.04)}
+.lead{color:var(--muted)}
+.btn{background:var(--primary);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn.ghost, .btn.ghost:active{background:transparent;border:1px solid rgba(0,0,0,0.06);color:#111}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.feature{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.04);margin-bottom:12px}
+.goal-row{display:flex;gap:12px;margin-top:10px}
+.goal-card{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.03)}
+.progress-track{height:10px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#2bd8b2);width:30%}
+.muted{color:var(--muted)}
+.insights{list-style:none;padding:0;margin:0}
+.activity{list-style:none;padding:0;margin:0}
+.activity li{display:flex;justify-content:space-between;padding:8px;border-bottom:1px dashed rgba(0,0,0,0.03)}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#fff;margin-top:8px}
+.overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45)}
+.modal{max-width:420px;width:94%}
+@media(max-width:800px){.features{grid-template-columns:repeat(1,1fr)}.goal-row{flex-direction:column}}
